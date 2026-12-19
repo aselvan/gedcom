@@ -25,9 +25,21 @@ func (c *FooterRow) WriteHTMLTo(w io.Writer) (int64, error) {
     NewText(curTime.Format(layout)),
 	)
 
+	link2 := NewLink(
+		NewText("Arul Selvan"),
+		"https://github.com/aselvan",
+	)
+
+  content2 := NewComponents(
+    NewText(" mobile-friendly modificaion by "),
+    link2,
+  )
+
+
 	return NewComponents(
 		NewHorizontalRuleRow(),
 		NewRow(NewColumn(EntireRow, NewDiv("text-center", content))),
+		NewRow(NewColumn(EntireRow, NewDiv("text-center", content2))),
 		NewSpace(),
 	).WriteHTMLTo(w)
 }
