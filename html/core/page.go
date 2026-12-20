@@ -3,6 +3,8 @@ package core
 import (
 	"io"
 )
+import "time"
+
 
 // Page is the entire page wrapped that provides the HTML head and body.
 type Page struct {
@@ -24,6 +26,10 @@ func (c *Page) WriteHTMLTo(w io.Writer) (int64, error) {
 	footer := NewFooterRow()
 	title := NewTag("title", nil, NewText(c.title))
 
+  layout := "Jan 2, 2006"
+  curTime := time.Now()
+  timeSt := curTime.Format(layout)
+
   // make all html files mobile friendly
 	n := appendString(w, `<html><head><meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1">`)
 
@@ -35,8 +41,9 @@ func (c *Page) WriteHTMLTo(w io.Writer) (int64, error) {
 		<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.1/js/bootstrap.min.js"></script>
 	</head>
 	<body>
-  <h2><center>Selvans Family</h2></center>
-		<div class="container">`)
+  <h2><center>Selvan's Family Tree</h2></center>
+  <center>Generated from GEDCOM data</center>
+  <center>Last updated: ` + timeSt +  `</center>	<div class="container">`)
 
 	n += appendComponent(w, c.body)
 	n += appendComponent(w, footer)
