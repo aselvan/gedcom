@@ -58,7 +58,7 @@ func (c *Page) WriteHTMLTo(w io.Writer) (int64, error) {
         </h2>
 
         <p style="color: #666666; font-size: 13px; margin: 6px 0 0;">
-            Generated with GEDCOM data on ` + timeSt + `
+            Generated with <a href="https://en.wikipedia.org/wiki/GEDCOM">GEDCOM</a> data on ` + timeSt + `
         </p>
     </div>
 </div> <div class="container">`)
