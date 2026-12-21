@@ -41,9 +41,28 @@ func (c *Page) WriteHTMLTo(w io.Writer) (int64, error) {
 		<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.1/js/bootstrap.min.js"></script>
 	</head>
 	<body>
-  <h2><center>Selvan's Family Tree</h2></center>
-  <center>Generated from GEDCOM data</center>
-  <center>Last updated: ` + timeSt +  `</center>	<div class="container">`)
+
+<div style="display: flex; align-items: center; gap: 20px; padding-left: 20px;">
+
+    <a href="https://selvans.net">
+        <img src="https://selvans.net/images/selvans_logo_200x200.png"
+             alt="Selvans.net"
+             width="100"
+             height="100"
+             style="border: none;">
+    </a>
+
+    <div>
+        <h2 style="color: #800020; font-weight: bold; margin: 0;">
+            Selvan's Family Tree
+        </h2>
+
+        <p style="color: #666666; font-size: 13px; margin: 6px 0 0;">
+            Generated with GEDCOM data. Last Updated: ` + timeSt + `
+        </p>
+    </div>
+</div> <div class="container">`)
+  
 
 	n += appendComponent(w, c.body)
 	n += appendComponent(w, footer)
